@@ -59,11 +59,15 @@ def loadByDirector(director):
 # CARGAR PELÍCULAS CON CACHÉ
 # ====================================
 
-@st.cache_resource
-def conectarFirebase():
-    return firestore.Client.from_service_account_json("keys.json")
+#@st.cache_resource
+#def conectarFirebase():
+#    return firestore.Client.from_service_account_json("keys.json")
 
-db = conectarFirebase()
+#db = conectarFirebase()
+
+key_dict = json.loads(st.secrets["textkey"])
+creds = service_account.Credentials.from_service_account_info(key_dict)
+db = firestore.Client(credentials=creds, project="streamlit-app-925d6")
 
 # Referencia a la colección
 dbMovies = db.collection("movies")
