@@ -76,10 +76,6 @@ db = firestore.Client(
     project=key_dict["project_id"]
 )
 
-st.write("Proyecto Firebase:", db.project)
-st.write("Cuenta de servicio:", key_dict["client_email"])
-st.write("Base de datos:", db._database)
-
 # Referencia a la colección
 dbMovies = db.collection("movies")
 dbVisitas = db.collection("visitas")
