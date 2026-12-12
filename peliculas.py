@@ -66,8 +66,19 @@ def loadByDirector(director):
 #db = conectarFirebase()
 
 key_dict = json.loads(st.secrets["textkey"])
-creds = service_account.Credentials.from_service_account_info(key_dict)
-db = firestore.Client(credentials=creds, project="streamlit-app-925d6")
+
+creds = service_account.Credentials.from_service_account_info(
+    key_dict
+)
+
+db = firestore.Client(
+    credentials=creds,
+    project=key_dict["project_id"]
+)
+
+st.write("Proyecto Firebase:", db.project)
+st.write("Cuenta de servicio:", key_dict["client_email"])
+st.write("Base de datos:", db._database)
 
 # Referencia a la colección
 dbMovies = db.collection("movies")
